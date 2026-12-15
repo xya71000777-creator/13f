@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="ko" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="content-language" content="ko" />
+  <meta name="google" content="notranslate" />
+  <meta name="bing" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#040706" />
+  <title>13F · 11:17 — 당신이 누른 것은 12층이 아니다</title>
+  <meta name="description" content="12층까지만 존재하는 건물. 13층은 처음부터 존재하지 않는다. 공포 드라마 《13F · 11:17》 몰입형 콘셉트 프로모션 사이트." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="13F · 11:17 — 당신이 누른 것은 12층이 아니다" />
+  <meta property="og:description" content="12층까지만 존재하는 건물. 13층은 처음부터 존재하지 않는다. 이어폰 착용을 권장합니다." />
+  <meta property="og:image" content="assets/poster.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23040706'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23a50c14' text-anchor='middle'%3E13%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/poster.png" as="image" />
+  <link rel="preload" href="assets/opening-hall.jpg" as="image" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="opening-visible notranslate" translate="no">
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-poster"></div>
+    <div class="boot-inner">
+      <span class="boot-kicker">NIGHTWIND PICTURES PRESENTS</span>
+      <div class="boot-number" aria-hidden="true">13</div>
+      <div class="boot-floor" id="boot-floor">FLOOR 11</div>
+      <div class="boot-status">
+        <span id="boot-status-text">존재하지 않는 층에 연결 중</span>
+        <span class="boot-dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="boot-track"><i id="boot-progress"></i></div>
+      <span class="boot-note">이어폰 착용을 권장합니다 · 소리는 체험의 일부입니다</span>
+    </div>
+    <div class="boot-grain"></div>
+  </div>
+
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scene-grade" aria-hidden="true"></div>
+
+  <div class="opening" id="opening" aria-hidden="true">
+    <div class="opening-stage" id="opening-stage">
+      <img class="opening-plate" src="assets/opening-hall.jpg" alt="" draggable="false" />
+
+      <div class="opening-doorway" id="opening-doorway" aria-hidden="true">
+        <span class="opening-cab">
+          <span class="cab-panel"></span>
+          <span class="cab-bulb"></span>
+          <span class="cab-floor"></span>
+        </span>
+        <span class="opening-doorway-haze"></span>
+        <div class="opening-door opening-door--left" id="opening-door-left"></div>
+        <div class="opening-door opening-door--right" id="opening-door-right"></div>
+        <span class="opening-door-seam" aria-hidden="true"></span>
+        <span class="opening-door-glow"></span>
+      </div>
+
+      <span class="opening-sign-flicker" aria-hidden="true"></span>
+      <span class="opening-floor-spill" id="opening-floor-spill" aria-hidden="true"></span>
+      <span class="opening-haze" aria-hidden="true"></span>
+      <span class="opening-vignette" aria-hidden="true"></span>
+    </div>
+    <div class="opening-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="scene-vignette" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="edge-drips" aria-hidden="true">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path d="M0 0H1440V10c-148 2-241 8-368 4-102-3-154 4-276 2-133-2-219-9-349-4C291 15 181 9 71 12 44 13 22 11 0 12Z" fill="currentColor"/>
+      <path d="M146 10c15 2 17 48 12 79-2 11-10 12-13 1-7-24-7-62-3-80Z" fill="currentColor"/>
+      <path d="M522 11c12 2 14 30 9 57-2 9-9 9-12 0-5-18-4-44 1-57Z" fill="currentColor"/>
+      <path d="M936 12c16 3 18 64 11 98-2 14-12 14-15 2-8-31-6-82 2-100Z" fill="currentColor"/>
+      <path d="M1288 10c11 2 13 37 8 58-2 8-8 8-11 0-5-17-3-45 1-58Z" fill="currentColor"/>
+    </svg>
+  </div>
+  <div class="beat-light" id="beat-light" aria-hidden="true"></div>
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="transition-label" id="transition-label" aria-hidden="true">
+    <span>THE DOOR IS OPEN</span>
+    <b>13</b>
+  </div>
+
+  <header class="masthead">
+    <a class="sigil sigil--logo" href="#top" aria-label="11:17 홈으로 돌아가기">
+      <img class="sigil-logo logo-glow" src="assets/logo-1117-mark.png" alt="11:17" />
+      <i class="sigil-pulse"></i>
+    </a>
+    <div class="masthead-meta">
+      <span>NIGHTWIND PICTURES</span>
+      <i></i>
+      <span>A NETFLIX ORIGINAL · 2028</span>
+    </div>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="사운드 켜기">
+      <span class="sound-glyph" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </span>
+      <span class="sound-copy"><b>SOUND OFF</b><em>클릭하여 사운드 켜기</em></span>
+    </button>
+  </header>
+
+  <aside class="chapter-rail" aria-label="챕터 내비게이션">
+    <span class="rail-caption">CHAPTERS</span>
+    <span class="rail-line"><i id="rail-progress"></i></span>
+    <nav>
+      <a href="#top" data-chapter="0" class="is-active"><b>00</b><span>입구</span></a>
+      <a href="#log" data-chapter="1"><b>01</b><span>기록</span></a>
+      <a href="#door" data-chapter="2"><b>02</b><span>엘리베이터</span></a>
+      <a href="#cast" data-chapter="3"><b>03</b><span>이름</span></a>
+      <a href="#still" data-chapter="4"><b>04</b><span>스틸컷</span></a>
+      <a href="#rules" data-chapter="5"><b>05</b><span>규칙</span></a>
+      <a href="#finale" data-chapter="6"><b>06</b><span>끝</span></a>
+    </nav>
+  </aside>
+
+  <div class="timecode" aria-hidden="true">
+    <span>2026.11.17</span>
+    <b id="timecode">23:17:00</b>
+    <span>SEOUL / 13F</span>
+  </div>
+
+  <main>
+    <section class="hero" id="top" data-chapter="0">
+      <div class="hero-kicker reveal">
+        <span class="kicker-line"></span>
+        <span>넷플릭스 오리지널 · A NIGHTWIND HORROR EVENT</span>
+      </div>
+
+      <div class="hero-title-wrap">
+        <h1 class="hero-logo reveal" aria-label="11:17">
+          <img class="logo-glow" src="assets/logo-1117-light.png" alt="11:17" draggable="false" />
+        </h1>
+      </div>
+
+      <div class="hero-copy reveal">
+        <p class="hero-lead">12층까지만 있는 건물.<br /><em>13층은, 존재하지 않는다.</em></p>
+        <p class="hero-sub">건축 안전 점검원 김재희는 12층을 눌렀다.<br />엘리베이터는 13층에 멈췄다.</p>
+      </div>
+
+      <div class="hero-side" aria-hidden="true">
+        <span class="vertical-kr">문은 이미 열렸다</span>
+        <span class="hero-year">2026</span>
+      </div>
+
+      <div class="hero-foot">
+        <div class="hero-release">
+          <span>11.17 / 23:17</span>
+          <b>13층에만</b>
+        </div>
+        <div class="scroll-cue">
+          <span>SCROLL TO DESCEND</span>
+          <i></i>
+        </div>
+        <div class="hero-rating">
+          <span>NETFLIX ORIGINAL SERIES</span>
+          <b>TV-14 · 판타지 / 미스터리 / 스릴러</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter log" id="log" data-chapter="1">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">01</span>
+        <span class="chapter-name">THE LOG / 기록</span>
+      </div>
+
+      <div class="log-layout">
+        <div class="log-title reveal">
+          <p class="eyebrow">2026.11.17 — 23:17</p>
+          <h2>그녀는 12층을<br />눌렀다.</h2>
+          <h2 class="blood-title">엘리베이터는<br />13층에 멈췄다.</h2>
+        </div>
+
+        <div class="log-copy">
+          <p class="reveal">17년 전, 친구 박수민이 이 건물에서 사라졌다.<br />김재희는 그날을 잊었고, 엘리베이터 도착음만 기억한다.</p>
+          <p class="reveal">철거 전야, 그녀는 안전 점검원으로 이곳에 돌아온다.<br />13층의 반쯤 열린 관리실에서 낡은 일지를 펼친다.</p>
+          <blockquote class="reveal">
+            <span class="quote-mark">“</span>
+            <p><b>2009.11.17</b><br />김재희 — 현실로 귀환<br /><em>박수민 — 13층에 남겨지다</em></p>
+            <cite>— 오래된 건물 야간 관리 일지, 13페이지</cite>
+          </blockquote>
+          <p class="reveal">그런데 일지의 마지막 페이지에는 다른 이름이 적혀 있다.<br />17년 전에 살아 있어야 할 그 사람이, 지금 그녀의 뒤에 서 있다.</p>
+          <p class="whisper reveal">그는 17년 동안, 같은 밤을 기다렸다.</p>
+        </div>
+      </div>
+
+      <div class="log-marginal" aria-hidden="true">
+        <span>DO NOT COUNT THE FLOORS</span>
+        <i></i>
+        <b>13</b>
+      </div>
+    </section>
+
+    <section class="chapter door" id="door" data-chapter="2">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">02</span>
+        <span class="chapter-name">THE ELEVATOR / 엘리베이터</span>
+      </div>
+
+      <div class="door-layout">
+        <div class="door-copy">
+          <p class="eyebrow reveal">이미 안에 있다</p>
+          <h2 class="reveal">어느 층을<br /><em>누를 건가?</em></h2>
+          <p class="reveal" id="panel-response">패널에는 1층부터 13층까지 적혀 있다.<br />하지만 13층은 존재해서는 안 된다.</p>
+          <p class="door-note reveal">눌러 보라. 엘리베이터가 어디로 가는지.</p>
+        </div>
+
+        <div class="elevator-panel reveal" id="elevator-panel">
+          <div class="panel-top">
+            <span class="panel-brand">OTIS</span>
+            <span class="panel-serial">NO. 1317</span>
+          </div>
+          <div class="panel-display" aria-live="polite">
+            <span class="display-arrow">▲</span>
+            <b id="floor-display">12</b>
+            <small>FLOOR</small>
+          </div>
+          <div class="floor-grid" role="group" aria-label="엘리베이터 층 버튼">
+            <button type="button" class="floor-btn" data-floor="1">1</button>
+            <button type="button" class="floor-btn" data-floor="2">2</button>
+            <button type="button" class="floor-btn" data-floor="3">3</button>
+            <button type="button" class="floor-btn" data-floor="4">4</button>
+            <button type="button" class="floor-btn" data-floor="5">5</button>
+            <button type="button" class="floor-btn" data-floor="6">6</button>
+            <button type="button" class="floor-btn" data-floor="7">7</button>
+            <button type="button" class="floor-btn" data-floor="8">8</button>
+            <button type="button" class="floor-btn" data-floor="9">9</button>
+            <button type="button" class="floor-btn" data-floor="10">10</button>
+            <button type="button" class="floor-btn" data-floor="11">11</button>
+            <button type="button" class="floor-btn" data-floor="12">12</button>
+            <button type="button" class="floor-btn floor-btn--13" data-floor="13" aria-label="존재하지 않는 13층 누르기">13</button>
+          </div>
+          <div class="panel-bottom">
+            <span class="panel-speaker" aria-hidden="true"></span>
+            <span>경고 · WARNING</span>
+          </div>
+          <div class="panel-scratches" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="door-whisper" id="door-whisper" aria-live="polite">
+        <span>엘리베이터는 12층에 멈추지 않았다.</span>
+      </div>
+    </section>
+
+    <section class="chapter cast" id="cast" data-chapter="3">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">03</span>
+        <span class="chapter-name">THE LOST / 이름</span>
+      </div>
+
+      <div class="cast-heading">
+        <h2 class="reveal">그들은 모두 이 건물에서<br /><em>오지 않을 사람을 기다린다.</em></h2>
+        <p class="reveal">12개의 이름은 지워졌다.<br />13번째 이름만 비어 있다.</p>
+      </div>
+
+      <div class="cast-row">
+        <article class="person person-1 reveal">
+          <div class="portrait">
+            <img src="assets/char_jaehee.jpg" alt="김재희, 건축 안전 점검원" loading="lazy" />
+            <span class="portrait-stamp">RETURNED</span>
+            <span class="portrait-focus"></span>
+          </div>
+          <div class="person-meta">
+            <span class="person-index">01</span>
+            <h3>김재희</h3>
+            <p class="person-kr">김재희 / KIM JAE-HEE</p>
+            <p class="person-role">건축 안전 점검원 · 28</p>
+            <p class="person-desc">그녀는 돌아왔다. 그러나 자신이 왜 돌아올 수 있었는지는 잊었다.</p>
+          </div>
+        </article>
+
+        <article class="person person-2 reveal">
+          <div class="portrait">
+            <img src="assets/char_chihyung.jpg" alt="강치형, 2009년 야간 관리인" loading="lazy" />
+            <span class="portrait-stamp">STILL HERE</span>
+            <span class="portrait-focus"></span>
+          </div>
+          <div class="person-meta">
+            <span class="person-index">02</span>
+            <h3>강치형</h3>
+            <p class="person-kr">강치형 / KANG CHI-HYUNG</p>
+            <p class="person-role">야간 관리인 · 25 (2009)</p>
+            <p class="person-desc">그는 17년 전에 갇혀, 다시 오지 않을 내일을 기다린다.</p>
+          </div>
+        </article>
+
+        <article class="person person-3 reveal">
+          <div class="portrait">
+            <img src="assets/char_taeo.jpg" alt="강태오, 전 야간 관리인" loading="lazy" />
+            <span class="portrait-stamp">MISSING</span>
+            <span class="portrait-focus"></span>
+          </div>
+          <div class="person-meta">
+            <span class="person-index">03</span>
+            <h3>강태오</h3>
+            <p class="person-kr">강태오 / KANG TAE-O</p>
+            <p class="person-role">전 야간 관리인 · 행방불명</p>
+            <p class="person-desc">그는 규칙을 썼고, 규칙의 일부가 되었다.</p>
+          </div>
+        </article>
+
+        <article class="person person-4 reveal">
+          <div class="portrait portrait--keeper">
+            <div class="keeper-field"></div>
+            <img src="assets/handprint.png" alt="" aria-hidden="true" />
+            <span class="portrait-stamp">NO NAME</span>
+          </div>
+          <div class="person-meta">
+            <span class="person-index">04</span>
+            <h3>문지기</h3>
+            <p class="person-kr">문지기 / THE DOORKEEPER</p>
+            <p class="person-role">13층 관리자 · 시간 불명</p>
+            <p class="person-desc">사랑하는 사람을 구하려다, 모든 시간선에서 그녀를 지워 버렸다.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="cast-foot reveal">
+        <span>“어떤 문은 다른 사람의 이름으로 열린다.”</span>
+        <b>01 — 04 / PERSONS OF INTEREST</b>
+      </div>
+    </section>
+
+    <section class="chapter still" id="still" data-chapter="4">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">04</span>
+        <span class="chapter-name">THE STILL / 스틸컷</span>
+      </div>
+
+      <div class="still-layout">
+        <figure class="still-frame reveal" id="still-frame">
+          <div class="still-image-wrap">
+            <img src="assets/poster.png" alt="13층 복도에서 김재희, 강치형, 강태오가 화염과 연기 속에서 달리고 있다" />
+            <span class="still-scan"></span>
+            <span class="still-reveal">RUN.</span>
+          </div>
+          <figcaption>
+            <span>STILL 001 / 2026.11.17 23:17</span>
+            <span>13F CORRIDOR — PRACTICAL LIGHT</span>
+          </figcaption>
+        </figure>
+
+        <div class="still-side">
+          <p class="eyebrow reveal">THE FIRE IS NOT THE WORST THING HERE</p>
+          <h2 class="reveal">불은 이곳에서<br /><em>유일하게 번지는 것이 아니다.</em></h2>
+          <p class="reveal">13층의 불빛은 들어온 모든 사람을 기억한다.<br />그것은 이미 당신을 기억하고 있다.</p>
+          <div class="still-coord reveal">
+            <span>37.5665° N</span>
+            <span>126.9780° E</span>
+            <b>23:17:00</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter rules" id="rules" data-chapter="5">
+      <div class="chapter-head reveal">
+        <span class="chapter-no">05</span>
+        <span class="chapter-name">THE RULES / 규칙</span>
+      </div>
+
+      <div class="rules-head">
+        <h2 class="reveal">살아서 나가고 싶다면,<br /><span class="blood-title">이것들을 기억하라.</span></h2>
+        <p class="reveal">규칙은 당신을 지키기 위한 것이 아니다.<br />당신을 붙잡아 두기 위한 것이다.</p>
+      </div>
+
+      <div class="rules-list">
+        <button type="button" class="rule reveal" data-rule="1">
+          <span class="rule-no">01</span>
+          <span class="rule-text">엘리베이터는 <b>23:17</b>에만 13층에 멈춘다.</span>
+          <span class="rule-secret">정말 움직이는 건 엘리베이터일까?</span>
+        </button>
+        <button type="button" class="rule reveal" data-rule="2">
+          <span class="rule-no">02</span>
+          <span class="rule-text">한 사람을 돌려보내려면,<br /><b>다른 한 사람이 남아야 한다.</b></span>
+          <span class="rule-secret">이 규칙은 문지기가 만든 것이다.</span>
+        </button>
+        <button type="button" class="rule reveal" data-rule="3">
+          <span class="rule-no">03</span>
+          <span class="rule-text">문지기를 믿지 마라.<br />그는 절대 전부를 말하지 않는다.</span>
+          <span class="rule-secret">하지만 당신은 이미 들어왔고, 그는 당신의 이름을 알고 있다.</span>
+        </button>
+      </div>
+
+      <p class="rules-foot reveal">규칙은 변한다.<br /><em>층을 세는 사람부터 먼저 사라진다.</em></p>
+    </section>
+
+    <section class="finale" id="finale" data-chapter="6">
+      <div class="finale-scrim" aria-hidden="true"></div>
+      <div class="finale-inner">
+        <p class="eyebrow reveal">THE DOORS ARE OPEN</p>
+        <h2 class="finale-date reveal"><span>11</span><i>.</i><span>17</span><b>23:17</b></h2>
+        <p class="finale-line reveal">층을 세지 마라.<br /><em>뒤돌아보지 마라.</em></p>
+
+        <div class="finale-actions reveal">
+          <button type="button" class="play-orb" id="play-teaser">
+            <span class="play-ring"><span class="play-triangle" aria-hidden="true"></span></span>
+            <span class="play-copy"><b>예고편 재생</b><em>PLAY TEASER · 00:18</em></span>
+          </button>
+          <button type="button" class="summon" id="summon-elevator">
+            <span>엘리베이터를 다시 불러 보라</span>
+            <i aria-hidden="true">↓</i>
+          </button>
+        </div>
+
+        <div class="finale-meta reveal">
+          <span>공식 드라마 / ORIGINAL SERIES</span>
+          <span>NIGHTWIND PICTURES</span>
+          <span>2026 · 13F</span>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <img class="footer-logo logo-glow" src="assets/logo-1117-mark.png" alt="11:17" />
+          <p>11:17 · 당신이 누른 것은 12층이 아니다</p>
+        </div>
+        <p class="footer-note">이 페이지는 콘셉트 프로모션 체험입니다. 이미지와 각본은 창작 시연용입니다. 23:17에는 혼자 엘리베이터를 타지 마세요.</p>
+        <div class="footer-links">
+          <a href="#top">입구로 돌아가기</a>
+          <a href="#rules">규칙 다시 읽기</a>
+          <button type="button" id="footer-sound">사운드</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="teaser" id="teaser" aria-hidden="true" role="dialog" aria-modal="true" aria-label="《11:17》 콘셉트 예고편">
+    <div class="teaser-stage" id="teaser-stage">
+      <div class="teaser-shot" data-shot="0">
+        <div class="shot-black"></div>
+        <div class="production-card">
+          <span>NIGHTWIND PICTURES</span>
+          <b>2028</b>
+          <em>13F / 11:17</em>
+        </div>
+      </div>
+      <div class="teaser-shot" data-shot="1">
+        <div class="shot-image shot-elevator"></div>
+        <p class="shot-line">이 건물은,<br />12층까지만 있다.</p>
+      </div>
+      <div class="teaser-shot" data-shot="2">
+        <div class="shot-floors" aria-hidden="true"><span>11</span><span>12</span><span class="danger">13</span></div>
+        <p class="shot-line">하지만 오늘 밤,<br />엘리베이터는 13층에 멈췄다.</p>
+      </div>
+      <div class="teaser-shot shot-split" data-shot="3">
+        <div class="shot-half shot-jaehee"></div>
+        <p class="shot-line">17년 전,<br />그녀는 이곳에서 가장 친한 친구를 잃었다.</p>
+      </div>
+      <div class="teaser-shot shot-split shot-right" data-shot="4">
+        <div class="shot-half shot-chihyung"></div>
+        <p class="shot-line">그리고 그는,<br />같은 날에 갇혀 있다.</p>
+      </div>
+      <div class="teaser-shot" data-shot="5">
+        <div class="shot-rule-blood">
+          <span>RULE 02</span>
+          <p>한 사람을 구해 돌려보내려면,<br />다른 한 사람이 남아야 한다.</p>
+        </div>
+      </div>
+      <div class="teaser-shot shot-poster" data-shot="6">
+        <div class="shot-poster-image"></div>
+        <p class="shot-line">당신이 누른 것은 12층이 아니다.</p>
+      </div>
+      <div class="teaser-shot shot-title" data-shot="7">
+        <div class="teaser-title teaser-title--logo">
+          <img class="teaser-logo logo-glow" src="assets/logo-1117-light.png" alt="11:17" />
+        </div>
+        <p class="teaser-date">11.17 / 23:17</p>
+      </div>
+      <div class="teaser-shot" data-shot="8">
+        <div class="shot-end">
+          <p>들리나?</p>
+          <h2>엘리베이터가 도착했다.</h2>
+          <span>13F · COMING SOON</span>
+        </div>
+      </div>
+      <div class="teaser-ui">
+        <div class="teaser-brand">NIGHTWIND PICTURES <i>/</i> 13F</div>
+        <div class="teaser-progress"><i id="teaser-progress"></i></div>
+        <button type="button" class="teaser-skip" id="teaser-skip">SKIP <span>건너뛰기</span></button>
+        <button type="button" class="teaser-close" id="teaser-close" aria-label="예고편 닫기">×</button>
+      </div>
+      <div class="teaser-grain" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="world-hint" aria-hidden="true">
+    <span class="world-hint-mark">360°</span>
+    <span>누르고 드래그 · 13층 둘러보기</span>
+  </div>
+
+  <div class="cinema" id="cinema" aria-hidden="true">
+    <div class="cinema-stage">
+      <div class="cinema-lift" id="cinema-lift">
+        <div class="cinema-lift-stage">
+          <div class="cinema-lift-plate" aria-hidden="true"></div>
+          <div class="cinema-doorway" aria-hidden="true">
+            <div class="cinema-door cinema-door--left" id="cinema-door-left"></div>
+            <div class="cinema-door cinema-door--right" id="cinema-door-right"></div>
+            <span class="cinema-door-seam" id="cinema-door-seam"></span>
+          </div>
+          <div class="cinema-lift-vignette" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="cinema-vision" id="cinema-vision">
+        <div class="cinema-vision-blur" id="cinema-vision-blur"></div>
+        <img class="cinema-vision-img" id="cinema-vision-img" alt="" />
+        <div class="cinema-red-flicker" aria-hidden="true"></div>
+        <div class="cinema-vision-grain" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="cinema-static" id="cinema-static" aria-hidden="true"></div>
+    <div class="cinema-flash" id="cinema-flash" aria-hidden="true"></div>
+    <div class="cinema-caption" id="cinema-caption" aria-live="polite"></div>
+    <button class="cinema-skip" id="cinema-skip" type="button">건너뛰기 / SKIP</button>
+  </div>
+
+
+
+
+
+  <div class="gallery-room" id="gallery-room" aria-hidden="true" lang="ko">
+    <div class="gallery-bg" aria-hidden="true"></div>
+    <div class="gallery-shade" aria-hidden="true"></div>
+    <div class="floor-room-grain" aria-hidden="true"></div>
+    <div class="room-progress" aria-hidden="true"><i id="gallery-progress"></i></div>
+
+    <div class="room-top">
+      <span class="room-brand">13F <i>·</i> FLOOR 12</span>
+      <div class="room-actions">
+        <button class="room-next" id="gallery-next-floor" type="button" data-room-next="13" aria-label="다음 층 13층으로 이동">
+          <span class="room-next-lamp" aria-hidden="true"></span>
+          <span class="room-next-label">다음 층</span>
+          <b class="room-next-floor" id="gallery-next-floor-number">13</b>
+        </button>
+        <button class="room-close" id="gallery-close" type="button">방에서 나가기 <span>EXIT</span></button>
+      </div>
+    </div>
+
+    <div class="gallery-scroll" id="gallery-scroll" tabindex="-1">
+      <div class="gallery-inner">
+        <header class="gallery-hero gallery-reveal">
+          <p class="room-kicker">FLOOR 12 / 12 OF 12 · BRAND ARCHIVE</p>
+          <div class="gallery-hero-lockup">
+            <div class="gallery-logo-hero">
+              <img class="gallery-logo logo-glow" src="assets/logo-1117.png" alt="11:17">
+            </div>
+            <div class="gallery-hero-copy">
+              <p class="gallery-quote" lang="ko">과거를 바꾸는 대가는<br>누군가를 영원히 남기는 것</p>
+            </div>
+          </div>
+          <div class="gallery-hero-meta">
+            <p class="gallery-en">ELEVEN SEVENTEEN</p>
+            <p class="gallery-cn">공식 포스터 &amp; 타이틀 로고 · 2028.10 · NETFLIX</p>
+          </div>
+        </header>
+
+        <section class="gallery-section">
+          <div class="gallery-head gallery-reveal">
+            <span class="room-sec-no">01</span>
+            <h2>포스터</h2>
+            <span class="gallery-head-en">POSTERS</span>
+          </div>
+          <div class="gallery-posters">
+            <figure class="poster-card gallery-reveal">
+              <img src="assets/poster-11-17-1.jpg" alt="《11:17》 공식 키 아트 1" loading="lazy">
+              <figcaption><b>01</b><span>KEY ART</span></figcaption>
+            </figure>
+            <figure class="poster-card gallery-reveal">
+              <img src="assets/poster-11-17-2.jpg" alt="《11:17》 공식 키 아트 2" loading="lazy">
+              <figcaption><b>02</b><span>KEY ART</span></figcaption>
+            </figure>
+            <figure class="poster-card gallery-reveal">
+              <img src="assets/poster-11-17-3.jpg" alt="《11:17》 공식 키 아트 3" loading="lazy">
+              <figcaption><b>03</b><span>KEY ART</span></figcaption>
+            </figure>
+            <figure class="poster-card gallery-reveal">
+              <img src="assets/poster-11-17-4.jpg" alt="《11:17》 공식 키 아트 4" loading="lazy">
+              <figcaption><b>04</b><span>KEY ART</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="gallery-section">
+          <div class="gallery-head gallery-reveal">
+            <span class="room-sec-no">02</span>
+            <h2>타이틀 로고</h2>
+            <span class="gallery-head-en">LOGOTYPE</span>
+          </div>
+          <div class="gallery-logos">
+            <figure class="logo-card gallery-reveal">
+              <img class="gallery-logo logo-glow" src="assets/logo-1117.png" alt="11:17 타이틀 로고">
+              <figcaption><b>11:17</b><span>MAIN TITLE</span></figcaption>
+            </figure>
+            <figure class="logo-card gallery-reveal">
+              <img class="gallery-logo logo-glow" src="assets/logo-eleven-seventeen.png" alt="ELEVEN SEVENTEEN 타이틀 로고">
+              <figcaption><b>ELEVEN SEVENTEEN</b><span>BRUSH TITLE</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <footer class="gallery-end gallery-reveal">
+          <p class="room-end-kicker">FLOOR 12 / 포스터 &amp; 타이틀 로고</p>
+          <p class="gallery-end-line">다음, FLOOR 13 — 13층의 의식.</p>
+          <button class="room-leave" id="gallery-leave" type="button">엘리베이터로 돌아가기 <span>BACK TO 13F</span></button>
+        </footer>
+      </div>
+    </div>
+
+    <div class="gallery-lightbox" id="gallery-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="크게 보기">
+      <div class="gallery-lightbox-backdrop" id="gallery-lightbox-backdrop"></div>
+      <figure class="gallery-lightbox-figure">
+        <img class="gallery-lightbox-image" id="gallery-lightbox-image" alt="">
+        <figcaption class="gallery-lightbox-caption" id="gallery-lightbox-caption"></figcaption>
+      </figure>
+      <button class="gallery-lightbox-close" id="gallery-lightbox-close" type="button" aria-label="크게 보기 닫기">×</button>
+    </div>
+  </div>
+
+  <div class="deck-room" id="deck-room" aria-hidden="true" lang="ko">
+    <div class="floor-room-bg" aria-hidden="true"></div>
+    <div class="floor-room-shade" aria-hidden="true"></div>
+    <div class="floor-room-grain" aria-hidden="true"></div>
+    <div class="room-progress" aria-hidden="true"><i id="deck-progress"></i></div>
+
+    <div class="room-top">
+      <span class="room-brand" id="deck-brand">13F <i>·</i> FLOOR 01</span>
+      <div class="room-actions">
+        <button class="room-next" id="deck-next-floor" type="button" data-room-next="2" aria-label="다음 층 FLOOR 02로 이동">
+          <span class="room-next-lamp" aria-hidden="true"></span>
+          <span class="room-next-label">다음 층</span>
+          <b class="room-next-floor" id="deck-next-floor-number">02</b>
+        </button>
+        <button class="room-close" id="deck-close" type="button">방에서 나가기 <span>EXIT</span></button>
+      </div>
+    </div>
+
+    <div class="deck-scroll" id="deck-scroll" tabindex="-1">
+      <div class="deck-inner">
+        <section class="deck-page" data-deck-page="1">
+          <header class="deck-hero deck-reveal" aria-label="《11:17》 넷플릭스 한국 드라마 완성 기획안">
+            <p class="room-kicker">FLOOR 01 / 01 OF 12</p>
+            <h1 class="deck-title">11:17</h1>
+            <p class="deck-sub">프로젝트 기본 개요 · 《11:17》 넷플릭스 한국 드라마 완성 기획안</p>
+          </header>
+          
+  <section class="deck-section">
+    <dl class="report-meta-grid deck-reveal"><div class="report-meta-item "><dt>공식 드라마 제목</dt><dd>11:17</dd></div><div class="report-meta-item report-meta-item--wide"><dt>홍보 슬로건(카피)</dt><dd>과거를 바꾸는 대가는 누군가를 영원히 남기는 것</dd></div><div class="report-meta-item "><dt>방송 플랫폼</dt><dd>넷플릭스 글로벌 독점 오리지널</dd></div><div class="report-meta-item "><dt>공개 시기</dt><dd>2028-10</dd></div><div class="report-meta-item "><dt>규격</dt><dd>OTT 오리지널 12부작, 회당 약 60분</dd></div><div class="report-meta-item "><dt>등급</dt><dd>TV-14 (강도 높은 유혈 묘사 없음, 심리 판타지 공포)</dd></div></dl>
+  </section>
+  <section class="deck-section">
+    <div class="deck-block-head deck-reveal">
+      <span class="room-sec-no">00</span>
+      <h2>목차</h2>
+    </div>
+    <div class="report-index"><div class="report-index-item"><span>01</span><div><b>프로젝트 기본 개요</b><small>드라마 제목·홍보 카피·공개 시기 전체 갱신</small></div></div><div class="report-index-item"><span>02</span><div><b>플랫폼 조사 보강 (넷플릭스 2028 한국 드라마 전략 예측)</b></div></div><div class="report-index-item"><span>03</span><div><b>시장 &amp; 경쟁작 분석 보강 (드라마 제목의 기호화 가치)</b></div></div><div class="report-index-item"><span>04</span><div><b>본 드라마 특장점 보강 (시간 기호 「11:17」 IP 기호)</b></div></div><div class="report-index-item"><span>05</span><div><b>상업 기획 갱신 (팝업스토어·굿즈·콜라보 모두 새 제목과 슬로건에 맞춤)</b></div></div><div class="report-index-item"><span>06</span><div><b>캐스팅 방안 (변동 없음)</b></div></div><div class="report-index-item"><span>07</span><div><b>제작비 &amp; 홍보비 (예산 불변, 홍보물 테마 교체)</b></div></div><div class="report-index-item"><span>08</span><div><b>전 플랫폼 홍보 매트릭스, 초기 마케팅 방안</b><small>2028-10 공개 시기에 맞춤, 슬로건 확산 전략 갱신</small></div></div><div class="report-index-item"><span>09</span><div><b>수정판 완성 제작 주기 시간표 (목표 공개: 2028-10 넷플릭스)</b></div></div><div class="report-index-item"><span>10</span><div><b>리스크 대응안 보강</b></div></div><div class="report-index-item"><span>11</span><div><b>데이터 출처 목록 (변동 없음)</b></div></div><div class="report-index-item"><span>12</span><div><b>브랜드 아카이브</b><small>포스터 &amp; 타이틀 로고</small></div></div></div>
+  </section>
+  
+  <section class="deck-section">
+    <div class="deck-block-head deck-reveal">
+      <span class="room-sec-no">01</span>
+      <h2>1. 프로젝트 기본 개요</h2>
+    </div>
+    <div class="report-prose deck-reveal">
+      <p class="report-official">공식 드라마 제목: 11:17(일십일 점 십칠)</p>
+      <h3 class="report-subhead">작명 논리:</h3>
+      <p>이야기의 모든 전환점은 2009.11.17 23:17에 청소년들이 13층에 잘못 들어선 것, 2026.11.17 23:17에 여주인공 김재희가 다시 13층에 발을 들인 것입니다. 이는 현실과 13층의 경계 통로가 열리는 정확한 시각이기도 합니다. 제목으로 「13층」을 쓰지 않고 시간 숫자를 쓴 것은 숙명감과 기억점을 강화하고, 해외 번역·전파에 더 유리하기 때문입니다. 전 세계 어떤 언어권에서도 숫자 11:17을 그대로 제목으로 유지할 수 있습니다.</p>
+      <h3 class="report-subhead">홍보 핵심 카피(메인 슬로건)</h3>
+      <p class="report-slogan">한국어: 과거를 바꾸는 대가는 누군가를 영원히 남기는 것</p>
+      <p class="report-slogan-en">영어 넷플릭스 대외 슬로건: The price of changing the past is leaving someone behind forever.</p>
+      <h3 class="report-subhead">로그라인</h3>
+      <p class="report-lead">공식상 최고 12층까지만 있는, 철거를 기다리는 낡은 건물. 23시 17분이라는 특별한 시각이 되면 존재하지 않는 13층이 나타나는데, 이곳은 과거와 현재를 잇는 시간의 경계다. 건축 안전 점검원 김재희는 심야 근무 중 우연히 13층에 들어섰다가, 시공간에 17년간 갇혀 있던 야간 관리인 강치형을 만난다. 두 사람은 어린 시절 친구 박수민의 실종 진실을 쫓으며, 문지기가 정한 잔혹한 규칙을 하나씩 밝혀낸다. 과거를 바꾸는 대가는 누군가를 그곳에 영원히 남겨두는 것이다. 그들은 시간 역설이 낳은 비극과 마주하고, 자기 몫의 마지막 선택을 해야 한다.</p>
+    </div>
+    <h3 class="report-subhead report-subhead--spaced">주요 인물</h3>
+    <div class="report-card-grid report-card-grid--2"><article class="report-card deck-reveal report-character"><span class="report-card-tag">CHARACTER 01</span><p class="report-card-text">김재희(28세) 건축 안전 점검원, 어린 시절 기억 일부를 잃었다</p></article><article class="report-card deck-reveal report-character"><span class="report-card-tag">CHARACTER 02</span><p class="report-card-text">강치형(육체는 25세에 멈춤) 건물 야간 관리인, 실종된 형 강태오를 찾고 있다</p></article><article class="report-card deck-reveal report-character"><span class="report-card-tag">CHARACTER 03</span><p class="report-card-text">강태오 전 건물 관리인, 당년 강요된 희생의 선택을 했다</p></article><article class="report-card deck-reveal report-character"><span class="report-card-tag">CHARACTER 04</span><p class="report-card-text">문지기 13층 규칙의 창시자, 한때 시간을 바꿔 연인을 구하려 했으나 연인을 모든 시간선에서 완전히 지워냈다</p></article></div>
+    <div class="report-panel report-panel--theme deck-reveal">
+      <p>핵심 주제: 시간의 굴레, 후회, 상실, 상처의 수용, 선택과 책임. 공포는 귀신이 아니라 사람이 과거를 되돌릴 수 없다는 심리적 압박에서 온다.</p>
+    </div>
+  </section>
+
+
+        </section>
+        <section class="deck-page" data-deck-page="2">
+          <header class="deck-hero deck-reveal" aria-label="2. 넷플릭스 플랫폼 조사 보강 (2028년 공개 대응)">
+            <p class="room-kicker">FLOOR 02 / 02 OF 12</p>
+            <h1 class="deck-title">넷플릭스 플랫폼 조사 보강</h1>
+            <p class="deck-sub">2028년 공개 대응</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-prose deck-reveal"><p>앞선 KD-Mojo, KOCCA 리포트를 참고하면, 넷플릭스는 2024—2028년 한국 콘텐츠에 합계 25억 달러 투자를 계획하고 있으며, 2028년에도 비영어권 오리지널을 계속 확대하되 현대 도시 판타지·미스터리를 중점 지원 트랙으로 삼는다.</p></div>
+    <div class="report-kpi-grid report-kpi-grid--3">
+      <div class="report-kpi deck-reveal"><strong>25억 달러</strong><span>2024—2028년 한국 콘텐츠 투자 계획</span></div>
+      <div class="report-kpi deck-reveal"><strong>2028</strong><span>비영어권 오리지널 확대 · 현대 도시 판타지·미스터리 중점 지원</span></div>
+      <div class="report-kpi deck-reveal"><strong>TV-14</strong><span>강도 높은 유혈 묘사 없음 · 심리 판타지 공포</span></div>
+    </div>
+  </section>
+  <section class="deck-section">
+    <h2 class="report-subhead">드라마 제목 11:17의 숫자 제목 강점:</h2>
+    <ul class="report-list deck-reveal">
+      <li>전 세계 다국어권에서 복잡한 번역이 필요 없고, 일본·한국·동남아·유럽·미국 모두 숫자 제목을 그대로 사용할 수 있어 해외 인지 장벽을 낮춘다. 일부 서구권에서는 숫자 「13」에 미신적 금기가 있어, 시간 숫자로 바꾸면 문화적 금기를 피할 수 있다.</li>
+      <li>공개 시기 2028-10의 강점: 10월은 서구권 핼러윈, 한국의 추석 이후 가을·겨울 드라마 시청 시즌과 맞닿아 있다. 넷플릭스는 공포·미스터리 콘텐츠를 9—11월에 집중 편성하는 경향이 있어, 플랫폼 첫 화면 추천 트래픽 풀을 확보하기에 유리하다.</li>
+    </ul>
+  </section>
+  <section class="deck-section">
+    <div class="report-split">
+      <div class="report-panel deck-reveal"><h3>등급 · 슬로건</h3><p>넷플릭스 등급: 본 드라마는 TV-14를 유지하고 강도 높은 유혈 묘사를 넣지 않아, 청소년부터 성인까지 폭넓은 시청층에 맞으며 글로벌 커버리지를 넓힌다. 메인 슬로건 과거를 바꾸는 대가는 누군가를 영원히 남기는 것은 넷플릭스 페이지 소개문과 포스터 핵심 문안으로 사용된다.</p></div>
+      <div class="report-panel deck-reveal"><h3>협업 방식</h3><p>협업 방식: 넷플릭스 코리아가 제작을 전적으로 위탁하는 오리지널 제작, 글로벌 판권 보유, 전편 일괄 공개, 다국어 자막·더빙, 한국 로컬과 글로벌 동시 2028-10 공개.</p></div>
+    </div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="3">
+          <header class="deck-hero deck-reveal" aria-label="3. 시장 &amp; 경쟁작 분석 보강">
+            <p class="room-kicker">FLOOR 03 / 03 OF 12</p>
+            <h1 class="deck-title">시장 &amp; 경쟁작 분석 보강</h1>
+            <p class="deck-sub">드라마 제목의 기호화 가치</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-quote deck-reveal"><p>한국 판타지 공포 드라마는 장소를 제목으로 쓰는 사례가 많다(《스위트홈》, 《지옥》). 《11:17》이 시간 숫자를 제목으로 쓰는 것은 차별화 지점이다. 경쟁작은 대체로 장소·괴물·종교 기호를 IP 기억점으로 삼지만, 본 프로젝트는 「시간」을 핵심 기호로 삼는다. 시계, 23시 17분, 일기장에 적힌 날짜와 시간이 모든 비주얼 자료를 관통한다.</p></div>
+  </section>
+  <section class="deck-section">
+    <div class="report-panel report-panel--target deck-reveal">
+      <span class="report-overline">TARGET</span>
+      <p>타깃은 그대로다. 핵심은 15—29세 Z세대이며 주요 연령대를 제한하지 않는다. 심리 스릴러와 반전 서사를 선호하고, 유혈 공포에 의존하지 않는 층이다.</p>
+    </div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="4">
+          <header class="deck-hero deck-reveal" aria-label="4. 본 드라마의 특장점과 하이라이트">
+            <p class="room-kicker">FLOOR 04 / 04 OF 12</p>
+            <h1 class="deck-title">본 드라마의 특장점과 하이라이트</h1>
+            <p class="deck-sub">시간 기호 「11:17」 IP 기호</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-card-grid report-card-grid--2"><article class="report-card deck-reveal report-feature-card"><span class="report-card-tag">01</span><p class="report-card-text">귀신도 악마도 없다. 공포는 사람의 후회와 시간 역설에서 나오며, 무대는 일상적인 낡은 건물의 엘리베이터라 몰입감이 강하다.</p></article><article class="report-card deck-reveal report-feature-card"><span class="report-card-tag">02</span><p class="report-card-text">절대적 선악의 악역이 없다. 문지기와 강태오 모두 비극의 수감자다. 결말은 과거를 값싸게 바꾸는 원만한 결말을 거부하고 상처의 수용을 강조한다.</p></article><article class="report-card deck-reveal report-feature-card"><span class="report-card-tag">03</span><p class="report-card-text">IP 기호의 높은 통일성: 숫자 시간 「11:17」이 전편을 관통한다. 극 중 시계, 엘리베이터 층수 점프 화면, 관리인 일지 기록, 포스터, 예고편, 굿즈까지 모두 11:17 / 11:17을 반복한다. 이 숫자 자체가 운명과 희생을 뜻한다.</p></article><article class="report-card deck-reveal report-feature-card"><span class="report-card-tag">04</span><p class="report-card-text">홍보 슬로건 과거를 바꾸는 대가는 누군가를 영원히 남기는 것이 한 문장으로 전편의 핵심을 요약한다. 짧고 강력해 SNS 2차 확산과 숏폼 편집 자막에 적합하다.</p></article><article class="report-card deck-reveal report-feature-card"><span class="report-card-tag">05</span><p class="report-card-text">TV-14 등급으로 글로벌 적용이 가능하고, 일부 지역의 숫자 13 문화적 금기를 피한다.</p></article></div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="5">
+          <header class="deck-hero deck-reveal" aria-label="5. 상업 종합 기획 | 팝업스토어, 굿즈, 콜라보 (모두 새 제목에 맞춤)">
+            <p class="room-kicker">FLOOR 05 / 05 OF 12</p>
+            <h1 class="deck-title">상업 종합 기획</h1>
+            <p class="deck-sub">팝업스토어, 굿즈, 콜라보 (모두 새 제목에 맞춤)</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-prose deck-reveal"><p>공개: 2028-10　　팝업스토어 기간: 2028-09-16(공개 2주 전) ~ 2028-11-17(종영 3주 후), 총 8주. 마지막 날을 일부러 11월 17일로 잡아 극 중 핵심 날짜와 호응한다.</p></div>
+    <div class="report-kpi-grid report-kpi-grid--2">
+      <div class="report-kpi deck-reveal"><strong>2028-10</strong><span>공개</span></div>
+      <div class="report-kpi deck-reveal"><strong>8주</strong><span>2028-09-16 — 2028-11-17 팝업스토어</span></div>
+    </div>
+  </section>
+  <section class="deck-section">
+    <div class="deck-block-head deck-reveal">
+      <h2>5-1 팝업스토어</h2>
+    </div>
+    <div class="report-prose deck-reveal"><p>장소: 서울 성수동 메인 스토어, 이후 부산·대구 단기 순회.</p><p>공간 구획 및 테마 갱신:</p></div>
+    <div class="report-card-grid report-card-grid--2">
+      <article class="report-card deck-reveal report-zone-card"><span class="report-card-tag">ZONE 01</span><p class="report-card-text">몰입형 체험존: 극 중 낡은 엘리베이터, 13층 복도, 관리인 사무실을 1:1로 재현한다. 빈티지 시계 소품을 대량 배치하고 모든 시계를 11:17에 고정한다. 엘리베이터 조명이 깜박이며 층수가 점프하고, 관리인 일지를 복각한다. 인증샷 핵심 비주얼: 대형 네온 11:17, 포스터 인쇄 메인 슬로건 과거를 바꾸는 대가는 누군가를 영원히 남기는 것.</p></article><article class="report-card deck-reveal report-zone-card"><span class="report-card-tag">ZONE 02</span><p class="report-card-text">소품 &amp; 스틸 전시존: 실제 촬영 소품을 전시하고, 극 중 일지 페이지의 「2009-11-17」 기록을 확대 전시한다.</p></article><article class="report-card deck-reveal report-zone-card"><span class="report-card-tag">ZONE 03</span><p class="report-card-text">굿즈 판매존</p></article><article class="report-card deck-reveal report-zone-card"><span class="report-card-tag">ZONE 04</span><p class="report-card-text">인터랙티브 메시지 월: 관람객이 자신이 되돌릴 수 없는 아쉬움을 적는다. 드라마 주제와 호응한다. 운영: 온라인 예약 시간대별 입장, 폐점일 11-17에 특별 피날레 이벤트를 연다.</p></article>
+    </div>
+  </section>
+  <section class="deck-section">
+    <div class="deck-block-head deck-reveal">
+      <h2>5-2 굿즈 제작</h2>
+    </div>
+    <div class="report-card-grid report-card-grid--3">
+      <article class="report-card deck-reveal report-good-card"><span class="report-card-tag">TIER 01</span><p class="report-card-text">보급형 주력 굿즈: 키링, 아크릴 스탠드, 엽서, 스티커. 스티커는 「시계 11:17」, 엘리베이터 도안을 메인으로 하고, 노트는 극 중 관리인 일지 스타일을 복각한다. OST 실물 CD는 표지에 한국어 메인 카피를 인쇄한다.</p></article><article class="report-card deck-reveal report-good-card"><span class="report-card-tag">TIER 02</span><p class="report-card-text">중가형 컬렉션: 관리 일기 복각본, 필름 카드, 캔버스 백, 머그컵. 슬로건 과거를 바꾸는 대가는 누군가를 영원히 남기는 것을 인쇄한다.</p></article><article class="report-card deck-reveal report-good-card"><span class="report-card-tag">TIER 03</span><p class="report-card-text">고가 한정: 극 중 23:17에 멈춘 빈티지 시계 오브제의 복각(넘버링 한정), 배우 사인본 대본집.</p></article>
+    </div>
+    <div class="report-prose report-prose--after deck-reveal"><p>판매 채널: 팝업스토어, YES24, 교보문고, 쿠팡, GS25 온라인 몰, 대본집 실물 출간.</p></div>
+  </section>
+  <section class="deck-section">
+    <div class="deck-block-head deck-reveal">
+      <h2>5-3 콜라보</h2>
+    </div>
+    <div class="report-card-grid report-card-grid--3">
+      <article class="report-card deck-reveal report-collab-card"><span class="report-card-tag">COLLAB 01</span><p class="report-card-text">GS25 편의점 콜라보: 한정 음료, 티머니 교통카드. 앞면에 드라마 제목 11:17과 핵심 홍보 카피를 인쇄하고, 매장 포스터로 오프라인 대규모 노출을 확보한다.</p></article><article class="report-card deck-reveal report-collab-card"><span class="report-card-tag">COLLAB 02</span><p class="report-card-text">넷플릭스 콜라보 기프트카드에 11:17 비주얼을 인쇄한다.</p></article><article class="report-card deck-reveal report-collab-card"><span class="report-card-tag">COLLAB 03</span><p class="report-card-text">OST: 한국 인디 뮤지션이 제작해 멜론, 스포티파이에 공개한다. 타이틀곡 제목은 「11:17」을 축으로 삼아 작명할 수 있다.</p></article>
+    </div>
+    <h3 class="report-subhead report-subhead--spaced">파생 후보 (방영 후 열기 기준 도달 시 가동)</h3>
+    <div class="report-prose deck-reveal"><p>웹툰 만화화, 단편 후속편, 해외 판권 2차 개발.</p></div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="6">
+          <header class="deck-hero deck-reveal" aria-label="6. 캐스팅 방안">
+            <p class="room-kicker">FLOOR 06 / 06 OF 12</p>
+            <h1 class="deck-title">캐스팅 방안</h1>
+            <p class="deck-sub">변동 없음</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-prose deck-reveal"><p class="report-lead-small">주요 배역 설정: 강태오는 위하준, 김재희는 김혜윤, 강치형은 이재욱, 박수민은 조이현.</p></div>
+    <div class="report-card-grid report-card-grid--4 report-cast-grid"><article class="report-card report-cast-card deck-reveal"><span class="report-card-tag">ROLE 01</span><h3>강태오</h3><span class="report-cast-arrow">→</span><p class="report-cast-actor">위하준</p></article><article class="report-card report-cast-card deck-reveal"><span class="report-card-tag">ROLE 02</span><h3>김재희</h3><span class="report-cast-arrow">→</span><p class="report-cast-actor">김혜윤</p></article><article class="report-card report-cast-card deck-reveal"><span class="report-card-tag">ROLE 03</span><h3>강치형</h3><span class="report-cast-arrow">→</span><p class="report-cast-actor">이재욱</p></article><article class="report-card report-cast-card deck-reveal"><span class="report-card-tag">ROLE 04</span><h3>박수민</h3><span class="report-cast-arrow">→</span><p class="report-cast-actor">조이현</p></article></div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="7">
+          <header class="deck-hero deck-reveal" aria-label="7. 제작비 &amp; 홍보비">
+            <p class="room-kicker">FLOOR 07 / 07 OF 12</p>
+            <h1 class="deck-title">제작비 &amp; 홍보비</h1>
+            <p class="deck-sub">예산 불변, 홍보물 테마 교체</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-prose deck-reveal"><p class="report-lead-small">제작 예산: 홍보·마케팅을 제외한 총 제작 예산 168억 원, 12부작 회당 평균 14억 원. 홍보·마케팅 총 예산 42억 원. 합계 총투입 210억 원.</p></div>
+    <div class="report-kpi-grid report-kpi-grid--4">
+      <div class="report-kpi deck-reveal"><strong>168억 원</strong><span>제작 예산 · 홍보·마케팅 제외</span></div>
+      <div class="report-kpi deck-reveal"><strong>14억 원</strong><span>12부작 회당 평균 제작비</span></div>
+      <div class="report-kpi deck-reveal"><strong>42억 원</strong><span>홍보·마케팅 총 예산</span></div>
+      <div class="report-kpi deck-reveal"><strong>210억 원</strong><span>합계 총투입</span></div>
+    </div>
+    <div class="report-budget-bar deck-reveal" role="img" aria-label="제작 예산 168억 원, 홍보·마케팅 예산 42억 원">
+      <span class="report-budget-prod" style="--share:168">제작 168억 원</span>
+      <span class="report-budget-promo" style="--share:42">홍보·마케팅 42억 원</span>
+    </div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="8">
+          <header class="deck-hero deck-reveal" aria-label="8. 홍보 매체 집행 매트릭스 | 단계별 마케팅 계획 (목표 2028-10 공개)">
+            <p class="room-kicker">FLOOR 08 / 08 OF 12</p>
+            <h1 class="deck-title">홍보 매체 집행 매트릭스</h1>
+            <p class="deck-sub">단계별 마케팅 계획 (목표 2028-10 공개)</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="deck-block-head deck-reveal">
+      <span class="room-sec-no">PLATFORM</span>
+      <h2>집행 플랫폼</h2>
+    </div>
+    <div class="report-card-grid report-card-grid--2">
+      <article class="report-platform-card deck-reveal"><h3>한국 로컬</h3><p>유튜브 / 유튜브 쇼츠, 인스타그램 릴스, 틱톡 코리아, 네이버, 다음, 서울 지하철·버스 광고, GS25 오프라인 매장.</p></article>
+      <article class="report-platform-card deck-reveal"><h3>해외</h3><p>넷플릭스 Tudum 공식 계정, 틱톡 글로벌, 유튜브 글로벌, X(트위터).</p></article>
+    </div>
+  </section>
+  <section class="deck-section">
+    <div class="deck-block-head deck-reveal">
+      <span class="room-sec-no">TIMELINE</span>
+      <h2>마케팅 타임라인 (2028-10 공개 시기 맞춤)</h2>
+    </div>
+    <ol class="report-timeline"><li class="report-timeline-item"><span class="report-timeline-no">01</span><div class="report-timeline-body"><h3>① 초기 예열 마케팅 (콜드 스타트: 촬영 개시 ~ 공개 3개월 전, 즉 2028-07)</h3><ul class="report-list report-list--compact"><li>촬영 개시 기자간담회에서 공식 드라마 제목 《11:17》과 핵심 홍보 카피를 처음 대외 발표한다. 콘셉트 포스터를 공개하는데, 화면은 낡은 엘리베이터, 시계는 23:17에 멈춰 있고 인물은 대량 노출하지 않아 궁금증을 만든다.</li><li>15초 콘셉트 예고 단편을 공개한다. 엘리베이터 층수만 깜박이고 시계가 23:17로 튀며 저음 사운드가 깔리고, 화면 하단에 한국어 슬로건 과거를 바꾸는 대가는 누군가를 영원히 남기는 것이 나온다. 전 채널에 집행하되 인물의 완전한 이야기는 스포일하지 않는다.</li><li>배우 라인업을 순차 공식 발표하고, 대본 리딩 비하인드를 공개한다. 공식 SNS에 파편화된 단서(일기장 캡처, 시계 파편)를 올려 팬의 추리를 유도하고 #11시17분 해시태그를 구축한다.</li></ul></div></li><li class="report-timeline-item"><span class="report-timeline-no">02</span><div class="report-timeline-body"><h3>② 공개 2주 전 (2028-09-16)</h3><ul class="report-list report-list--compact"><li>팝업스토어 정식 개장, 정식 장편 예고편과 메인 포스터 공개, 주연 인터뷰 매체 집중 배치, 넷플릭스 플랫폼 알림 예약 기능 오픈.</li></ul></div></li><li class="report-timeline-item"><span class="report-timeline-no">03</span><div class="report-timeline-body"><h3>③ 공개 윈도우 (2028-10 공개 주)</h3><ul class="report-list report-list--compact"><li>넷플릭스 첫 화면 배너 자원 노출, 다수 버전 캐릭터 예고편 공개, 한국 영화 리뷰 유튜버·미스터리 KOL의 스포 없는 리뷰 게시, 틱톡에서 UGC 챌린지 #11시17분챌린지 개시(극 중 엘리베이터·시계 명장면 모방).</li></ul></div></li><li class="report-timeline-item"><span class="report-timeline-no">04</span><div class="report-timeline-body"><h3>④ 방영 중기 (공개 2—6주 차)</h3><ul class="report-list report-list--compact"><li>미술 세트 비하인드 다큐 공개, OST 정규 앨범 공개, 심층 인터뷰로 슬로건 주제인 「과거를 바꾸는 대가」를 둘러싼 사회 정서 논의를 이끌어 단순 공포물의 범주를 넘어선다.</li></ul></div></li><li class="report-timeline-item"><span class="report-timeline-no">05</span><div class="report-timeline-body"><h3>⑤ 종영 후기 (2028-11, 11-17 종영)</h3><ul class="report-list report-list--compact"><li>팝업스토어는 11-17까지 운영, 실물 대본집 판매 개시, 작가·감독의 결말 해설 인터뷰, 만화·파생 프로젝트 실현 가능성 평가.</li></ul></div></li></ol>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="9">
+          <header class="deck-hero deck-reveal" aria-label="9. 수정 완성 제작 주기 (목표 넷플릭스 공개: 2028-10)">
+            <p class="room-kicker">FLOOR 09 / 09 OF 12</p>
+            <h1 class="deck-title">수정 완성 제작 주기</h1>
+            <p class="deck-sub">목표 넷플릭스 공개: 2028-10</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-prose deck-reveal"><p>넷플릭스 한국 드라마의 전면 사전 촬영 방식을 채택해, 전편 촬영을 마친 뒤 공개·방영한다.</p><p>총 프로젝트 기간: 착수부터 공개까지 26개월.</p></div>
+    <div class="report-kpi-grid report-kpi-grid--1">
+      <div class="report-kpi deck-reveal"><strong>26개월</strong><span>착수부터 공개까지 총 프로젝트 기간</span></div>
+    </div>
+    <div class="report-table-wrap deck-reveal">
+      <table class="report-table">
+        <thead><tr><th>단계</th><th>기간</th><th>작업 내용</th></tr></thead>
+        <tbody><tr><td>Phase1 기획 &amp; 대본 개발</td><td>2026-10 ~ 2027-03 (6개월)</td><td>대본 다듬기·수정, 넷플릭스 플랫폼 협상 및 계약, 드라마 제목 《11:17》과 메인 홍보 카피 확정, 총예산 확정, 프로젝트 착수.</td></tr><tr><td>Phase2 캐스팅 &amp; 사전 준비</td><td>2027-04 ~ 2027-07 (4개월)</td><td>전 배역 캐스팅 오디션, 주연·조연 확정, 미술 세트 디자인(시계 11:17 기호 설계), 건물 로케이션 선정, 소품 개발, 전원 대본 리딩.</td></tr><tr><td>Phase3 실사 촬영</td><td>2027-08 ~ 2028-01 (6개월)</td><td>실사 촬영, 낡은 건물 외관 로케이션, 스튜디오 내 13층 복도·엘리베이터 세트 구축, 12부작 전편 촬영 완료.</td></tr><tr><td>Phase4 후반작업</td><td>2028-02 ~ 2028-06 (5개월)</td><td>편집, 컬러 그레이딩, VFX, OST 작곡·녹음, 다국어 자막·더빙, 내부 시사 및 수정.</td></tr><tr><td>Phase5 홍보물 제작 &amp; 초기 예열 마케팅</td><td>2028-07 ~ 2028-09 (3개월)</td><td>포스터·버전별 예고편 제작, 팝업스토어 구축, KOL 섭외, 서스펜스형 초기 마케팅, 제목·슬로건 공식 발표.</td></tr><tr><td>Phase6 정식 공개 운영</td><td>2028-10</td><td>넷플릭스 글로벌 동시 공개, 팝업스토어 개장, 전 플랫폼 홍보·화제 운영, 콜라보 굿즈 판매 개시.</td></tr><tr><td>Phase7 IP 후속 운영</td><td>2028-11 ~ 2028-12</td><td>팝업스토어 11-17 종료, 대본집 판매, 파생 웹툰·후속작 실현성 평가, 해외 판권 프로모션.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="10">
+          <header class="deck-hero deck-reveal" aria-label="10. 리스크 대응안 보강">
+            <p class="room-kicker">FLOOR 10 / 10 OF 12</p>
+            <h1 class="deck-title">리스크 대응안 보강</h1>
+            
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-card-grid report-card-grid--1"><article class="report-card deck-reveal report-risk-card"><span class="report-card-tag">RISK 01</span><p class="report-card-text">리스크: 해외 시청자가 「11:17」이라는 시간 기호 뒤의 서사 의미를 이해하지 못할 수 있다. 대응: 넷플릭스 소개 페이지에 영어 슬로건을 온전히 노출하고, 예고편에서 시계 시각과 서사의 연결을 설명해 기호가 이야기에서 완전히 분리되지 않도록 한다.</p></article><article class="report-card deck-reveal report-risk-card"><span class="report-card-tag">RISK 02</span><p class="report-card-text">리스크: 메인 홍보 슬로건 과거를 바꾸는 대가는 누군가를 영원히 남기는 것의 다국어 번역에서 의미 편차가 생길 수 있다. 대응: 대본 개발 후반에 영어·일본어·동남아 언어 슬로건 현지화 검수를 동시에 완료한다.</p></article><article class="report-card deck-reveal report-risk-card"><span class="report-card-tag">RISK 03</span><p class="report-card-text">기존 리스크: 평가 양극화, 예산 초과, 시간 서사의 난해함, 플랫폼의 결말 개입. 기존 대응안을 그대로 유지한다.</p></article></div>
+  </section>
+
+        </section>
+        <section class="deck-page" data-deck-page="11">
+          <header class="deck-hero deck-reveal" aria-label="11. 데이터 출처 인용 URL 목록">
+            <p class="room-kicker">FLOOR 11 / 11 OF 12</p>
+            <h1 class="deck-title">데이터 출처 인용 URL 목록</h1>
+            <p class="deck-sub">데이터 출처 목록 (변동 없음)</p>
+          </header>
+          
+  <section class="deck-section">
+    <div class="report-link-grid"><article class="report-link-card deck-reveal"><span class="report-link-no">01</span><h3>한국 OTT 시장 규모 — Ken Research</h3><a href="https://www.kenresearch.com/industry-reports/south-korea-digital-content-streaming-ott-market" target="_blank" rel="noopener">https://www.kenresearch.com/industry-reports/south-korea-digital-content-streaming-ott-market</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">02</span><h3>KOCCA 한국콘텐츠진흥원 OTT 리포트 PDF</h3><a href="https://kocca.kr/globalOTT/vol02/document/5_1_globaldata.pdf" target="_blank" rel="noopener">https://kocca.kr/globalOTT/vol02/document/5_1_globaldata.pdf</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">03</span><h3>KOCCA Z세대 콘텐츠 소비 트렌드 리포트</h3><a href="https://www.kocca.kr/kocca/koccanews/reportview.do?menuNo=204&amp;nttNo=740" target="_blank" rel="noopener">https://www.kocca.kr/kocca/koccanews/reportview.do?menuNo=204&amp;nttNo=740</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">04</span><h3>넷플릭스 한국 콘텐츠 25억 달러 투자 분석 — KD-Mojo</h3><a href="https://www.kdmojo.com/news/k-dramas-2-5-billion-bet-how-netflix-is-reshaping-korean-storytelling-for-the-world" target="_blank" rel="noopener">https://www.kdmojo.com/news/k-dramas-2-5-billion-bet-how-netflix-is-reshaping-korean-storytelling-for-the-world</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">05</span><h3>KCA 한국방송통신전파진흥원 한국 드라마 제작비 리포트</h3><a href="https://www.kca.kr/Media_Issue_Trend/vol63/KCA63_23_trend.html" target="_blank" rel="noopener">https://www.kca.kr/Media_Issue_Trend/vol63/KCA63_23_trend.html</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">06</span><h3>《지옥》 넷플릭스 시청 데이터 위키</h3><a href="https://en.wikipedia.org/wiki/Hellbound_(TV_series)" target="_blank" rel="noopener">https://en.wikipedia.org/wiki/Hellbound_(TV_series)</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">07</span><h3>오징어 게임 한국 팝업스토어 사례 — Korea.net (한국 공식 문화 사이트)</h3><a href="https://chinese.korea.net/NewsFocus/HonoraryReporters/view?articleId=273503" target="_blank" rel="noopener">https://chinese.korea.net/NewsFocus/HonoraryReporters/view?articleId=273503</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">08</span><h3>GS25 × 넷플릭스 콜라보 비즈니스 사례 — Aju Press</h3><a href="https://m.ajupress.com/view/2025063013562054" target="_blank" rel="noopener">https://m.ajupress.com/view/2025063013562054</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">09</span><h3>한국 드라마 완성 제작 프로세스 — DabPop</h3><a href="https://dabpop.co/posts/how-a-k-drama-gets-made" target="_blank" rel="noopener">https://dabpop.co/posts/how-a-k-drama-gets-made</a></article><article class="report-link-card deck-reveal"><span class="report-link-no">10</span><h3>KOCCA 공식 홈페이지 리포트 다운로드 입구</h3><a href="https://www.kocca.kr" target="_blank" rel="noopener">https://www.kocca.kr</a></article></div>
+  </section>
+
+        </section>
+        <footer class="deck-end deck-reveal">
+          <p class="room-end-kicker">13F / 《11:17》 완성 기획안</p>
+          <p class="deck-end-line" id="deck-end-line">다음, FLOOR 02 — 넷플릭스 플랫폼 조사 보강.</p>
+          <button class="room-leave" id="deck-leave" type="button">엘리베이터로 돌아가기 <span>BACK TO 13F</span></button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">이 페이지를 이용하려면 JavaScript가 필요합니다.</div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
