@@ -647,6 +647,7 @@ function openTrailer() {
   if (state.trailerOpen) return;
   state.trailerOpen = true;
   document.body.classList.add("is-locked");
+  document.body.classList.add("is-trailer");
   teaser.classList.add("is-open");
   teaser.setAttribute("aria-hidden", "false");
   syncScenePlayback();
@@ -668,6 +669,7 @@ function closeTrailer() {
   teaser.classList.remove("is-open");
   teaser.setAttribute("aria-hidden", "true");
   document.body.classList.remove("is-locked");
+  document.body.classList.remove("is-trailer");
   teaserVideo?.pause();
   if (teaserVideo) {
     try {

@@ -967,6 +967,21 @@ body.is-cinema .cursor-ring {
   opacity: 0;
 }
 
+body.is-trailer .cursor-dot,
+body.is-trailer .cursor-ring {
+  display: none;
+}
+
+body.is-trailer.has-cursor,
+body.is-trailer.has-cursor * {
+  cursor: auto !important;
+}
+
+body.is-trailer.has-cursor button,
+body.is-trailer.has-cursor a {
+  cursor: pointer !important;
+}
+
 /* A normal stopping floor (3–12) and the fade into a floor room (1–2) keep an
    OS pointer so the room / P1 scene never feels cursor-less. The abrupt
    door-jolt and 13F ritual sequences keep their cursor-free cinematic look. */
