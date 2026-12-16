@@ -24,8 +24,6 @@ const state = {
   booted: false,
   descentBusy: false,
   trailerOpen: false,
-  trailerTimers: [],
-  trailerRAF: 0,
   sound: new Soundscape(),
   lastToast: 0,
 };
@@ -44,7 +42,8 @@ const whisper = $("#door-whisper");
 const soundToggle = $("#sound-toggle");
 const teaser = $("#teaser");
 const teaserStage = $("#teaser-stage");
-const trailerProgress = $("#teaser-progress");
+const teaserFrame = $("#teaser-video-frame");
+const teaserVideo = $("#teaser-video");
 const toastEl = $("#toast");
 const timecode = $("#timecode");
 const railProgress = $("#rail-progress");
@@ -642,25 +641,7 @@ function setupChapterNav() {
    teaser
    ========================================================================= */
 
-const trailerShots = $$(".teaser-shot");
-const trailerDurations = [1700, 1900, 2100, 2100, 2100, 2300, 2300, 2700, 2800];
-const trailerCues = [
-  "none",
-  "chime",
-  "rumble",
-  "whisper",
-  "whisper",
-  "sting",
-  "rumble",
-  "sting",
-  "chime",
-];
-
-function clearTrailerTimers() {
-  state.trailerTimers.forEach((timer) => clearTimeout(timer));
-  state.trailerTimers = [];
-  cancelAnimationFrame(state.trailerRAF);
-}
+let trailerSoundWasEnabled = false;
 
 function openTrailer() {
   if (state.trailerOpen) return;
@@ -669,56 +650,44 @@ function openTrailer() {
   teaser.classList.add("is-open");
   teaser.setAttribute("aria-hidden", "false");
   syncScenePlayback();
-  enableSound(false);
-  state.sound.rumble(1.5);
-
-  trailerShots.forEach((shot) => shot.classList.remove("is-active"));
-  let elapsed = 0;
-  trailerDurations.forEach((duration, index) => {
-    const timer = window.setTimeout(() => {
-      trailerShots.forEach((shot) => shot.classList.remove("is-active"));
-      trailerShots[index]?.classList.add("is-active");
-      const cue = trailerCues[index];
-      if (cue === "chime") state.sound.chime();
-      else if (cue === "rumble") state.sound.rumble(1.8);
-      else if (cue === "whisper") state.sound.whisper();
-      else if (cue === "sting") state.sound.sting();
-    }, elapsed);
-    state.trailerTimers.push(timer);
-    elapsed += duration;
-  });
-
-  const total = elapsed;
-  const started = performance.now();
-  const tick = () => {
-    if (!state.trailerOpen) return;
-    const progress = clamp((performance.now() - started) / total, 0, 1);
-    trailerProgress.style.width = `${progress * 100}%`;
-    if (progress < 1) state.trailerRAF = requestAnimationFrame(tick);
-  };
-  state.trailerRAF = requestAnimationFrame(tick);
+  trailerSoundWasEnabled = Boolean(state.sound.enabled);
+  if (trailerSoundWasEnabled) state.sound.setEnabled(false);
+  if (!teaserVideo) return;
+  try {
+    teaserVideo.currentTime = 0;
+  } catch (error) {
+    // Metadata may still be loading; the browser controls remain usable.
+  }
+  const playback = teaserVideo.play();
+  if (playback?.catch) playback.catch(() => {});
 }
 
 function closeTrailer() {
   if (!state.trailerOpen) return;
   state.trailerOpen = false;
-  clearTrailerTimers();
   teaser.classList.remove("is-open");
   teaser.setAttribute("aria-hidden", "true");
   document.body.classList.remove("is-locked");
-  trailerProgress.style.width = "0%";
-  window.setTimeout(() => {
-    trailerShots.forEach((shot) => shot.classList.remove("is-active"));
-  }, 500);
+  teaserVideo?.pause();
+  if (teaserVideo) {
+    try {
+      teaserVideo.currentTime = 0;
+    } catch (error) {
+      // The media element may not have loaded its metadata yet.
+    }
+  }
+  if (trailerSoundWasEnabled) state.sound.setEnabled(true);
+  trailerSoundWasEnabled = false;
   syncScenePlayback();
 }
 
 function setupTrailer() {
   $("#play-teaser")?.addEventListener("click", openTrailer);
-  $("#teaser-skip")?.addEventListener("click", closeTrailer);
   $("#teaser-close")?.addEventListener("click", closeTrailer);
   teaser?.addEventListener("click", (event) => {
-    if (event.target === teaser || event.target === teaserStage) closeTrailer();
+    if (event.target === teaser || event.target === teaserStage || event.target === teaserFrame) {
+      closeTrailer();
+    }
   });
 }
 
@@ -743,8 +712,8 @@ function setupKeyboard() {
   let recent = "";
   window.addEventListener("keydown", (event) => {
     if (state.galleryRoom?.isOpen() || state.deckRoom?.isOpen()) return;
-    if (event.key === "Escape" && state.trailerOpen) {
-      closeTrailer();
+    if (state.trailerOpen) {
+      if (event.key === "Escape") closeTrailer();
       return;
     }
     if (event.key.toLowerCase() === "s" && !event.metaKey && !event.ctrlKey) {

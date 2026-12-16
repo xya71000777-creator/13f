@@ -28,7 +28,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23040706'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23a50c14' text-anchor='middle'%3E13%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="assets/poster-11-17-korean.png" as="image" />
   <link rel="preload" href="assets/opening-hall.jpg" as="image" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=20261216-trailer" />
   <script type="importmap">
     {
       "imports": {
@@ -421,7 +421,7 @@
         <div class="finale-actions reveal">
           <button type="button" class="play-orb" id="play-teaser">
             <span class="play-ring"><span class="play-triangle" aria-hidden="true"></span></span>
-            <span class="play-copy"><b>예고편 재생</b><em>PLAY TEASER · 00:18</em></span>
+            <span class="play-copy"><b>예고편 재생</b><em>PLAY TEASER · 00:30</em></span>
           </button>
           <button type="button" class="summon" id="summon-elevator">
             <span>엘리베이터를 다시 불러 보라</span>
@@ -451,62 +451,26 @@
     </section>
   </main>
 
-  <div class="teaser" id="teaser" aria-hidden="true" role="dialog" aria-modal="true" aria-label="《11:17》 콘셉트 예고편">
+  <div class="teaser" id="teaser" aria-hidden="true" role="dialog" aria-modal="true" aria-label="《11:17》 예고편">
     <div class="teaser-stage" id="teaser-stage">
-      <div class="teaser-shot" data-shot="0">
-        <div class="shot-black"></div>
-        <div class="production-card">
-          <span>NIGHTWIND PICTURES</span>
-          <b>2028</b>
-          <em>13F / 11:17</em>
-        </div>
-      </div>
-      <div class="teaser-shot" data-shot="1">
-        <div class="shot-image shot-elevator"></div>
-        <p class="shot-line">이 건물은,<br />12층까지만 있다.</p>
-      </div>
-      <div class="teaser-shot" data-shot="2">
-        <div class="shot-floors" aria-hidden="true"><span>11</span><span>12</span><span class="danger">13</span></div>
-        <p class="shot-line">하지만 오늘 밤,<br />엘리베이터는 13층에 멈췄다.</p>
-      </div>
-      <div class="teaser-shot shot-split" data-shot="3">
-        <div class="shot-half shot-jaehee"></div>
-        <p class="shot-line">17년 전,<br />그녀는 이곳에서 가장 친한 친구를 잃었다.</p>
-      </div>
-      <div class="teaser-shot shot-split shot-right" data-shot="4">
-        <div class="shot-half shot-chihyung"></div>
-        <p class="shot-line">그리고 그는,<br />같은 날에 갇혀 있다.</p>
-      </div>
-      <div class="teaser-shot" data-shot="5">
-        <div class="shot-rule-blood">
-          <span>RULE 02</span>
-          <p>한 사람을 구해 돌려보내려면,<br />다른 한 사람이 남아야 한다.</p>
-        </div>
-      </div>
-      <div class="teaser-shot shot-poster" data-shot="6">
-        <div class="shot-poster-image"></div>
-        <p class="shot-line">당신이 누른 것은 12층이 아니다.</p>
-      </div>
-      <div class="teaser-shot shot-title" data-shot="7">
-        <div class="teaser-title teaser-title--logo">
-          <img class="teaser-logo logo-glow" src="assets/logo-1117-light.png" alt="11:17" />
-        </div>
-        <p class="teaser-date">11.17 / 23:17</p>
-      </div>
-      <div class="teaser-shot" data-shot="8">
-        <div class="shot-end">
-          <p>들리나?</p>
-          <h2>엘리베이터가 도착했다.</h2>
-          <span>13F · COMING SOON</span>
-        </div>
+      <div class="teaser-video-frame" id="teaser-video-frame">
+        <video
+          class="teaser-video"
+          id="teaser-video"
+          poster="assets/trailer-poster.jpg"
+          preload="metadata"
+          playsinline
+          controls
+          aria-label="《11:17》 예고편 영상"
+        >
+          <source src="assets/trailer-11-17.mp4" type="video/mp4" />
+          이 브라우저에서는 예고편 영상을 재생할 수 없습니다.
+        </video>
       </div>
       <div class="teaser-ui">
         <div class="teaser-brand">NIGHTWIND PICTURES <i>/</i> 13F</div>
-        <div class="teaser-progress"><i id="teaser-progress"></i></div>
-        <button type="button" class="teaser-skip" id="teaser-skip">SKIP <span>건너뛰기</span></button>
         <button type="button" class="teaser-close" id="teaser-close" aria-label="예고편 닫기">×</button>
       </div>
-      <div class="teaser-grain" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -1100,6 +1064,6 @@
     <div class="noscript">이 페이지를 이용하려면 JavaScript가 필요합니다.</div>
   </noscript>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=20261216-trailer"></script>
 </body>
 </html>
