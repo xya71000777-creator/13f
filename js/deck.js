@@ -106,7 +106,6 @@ export function initDeckRoom() {
     setupReveals();
     updateChrome();
     requestAnimationFrame(() => {
-      scroll.scrollTop = 0;
       updateChrome();
       scroll.focus({ preventScroll: true });
     });
@@ -126,6 +125,18 @@ export function initDeckRoom() {
 
   closeButton?.addEventListener("click", close);
   leaveButton?.addEventListener("click", close);
+  room.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = room.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    const top = target.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
+    const previousBehavior = scroll.style.scrollBehavior;
+    scroll.style.scrollBehavior = "auto";
+    scroll.scrollTop = Math.max(0, top - 54);
+    scroll.style.scrollBehavior = previousBehavior;
+  });
   scroll.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
 

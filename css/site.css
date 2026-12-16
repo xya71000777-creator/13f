@@ -164,7 +164,7 @@ blockquote {
 }
 
 body.no-webgl #scene {
-  background: url("../assets/poster.png") 50% 38% / cover no-repeat;
+  background: url("../assets/poster-11-17-korean.png") 50% 38% / cover no-repeat;
   filter: grayscale(0.35) saturate(0.62) brightness(0.42) contrast(1.08);
 }
 
@@ -3121,7 +3121,7 @@ body.is-deck {
   inset: -8%;
   background:
     linear-gradient(180deg, rgba(2, 4, 4, 0.62), rgba(2, 3, 3, 0.94)),
-    url("../assets/poster.png") 50% 38% / cover no-repeat;
+    url("../assets/poster-11-17-korean.png") 50% 38% / cover no-repeat;
   filter: grayscale(1) contrast(1.1) brightness(0.38);
   transform: scale(1.06);
   animation: boot-drift 16s ease-in-out infinite alternate;
@@ -5891,7 +5891,7 @@ body.is-descent .edge-drips {
 .shot-image {
   position: absolute;
   inset: 0;
-  background: url("../assets/poster.png") 50% 42% / cover no-repeat;
+  background: url("../assets/poster-11-17-korean.png") 50% 42% / cover no-repeat;
   filter: grayscale(0.7) brightness(0.46) contrast(1.22) saturate(0.7);
   transform: scale(1.1);
 }
@@ -6049,7 +6049,7 @@ body.is-descent .edge-drips {
 .shot-poster-image {
   position: absolute;
   inset: 0;
-  background: url("../assets/poster.png") 50% 46% / cover no-repeat;
+  background: url("../assets/poster-11-17-korean.png") 50% 46% / cover no-repeat;
   filter: grayscale(0.55) contrast(1.2) brightness(0.46) saturate(0.8);
 }
 
@@ -8038,5 +8038,201 @@ body.is-descent .edge-drips {
   .report-table th,
   .report-table td {
     font-size: 12px;
+  }
+}
+
+/* =========================================================================
+   FLOOR 01 — core screenplay scenes
+   ========================================================================= */
+
+.script-section {
+  max-width: 1020px;
+}
+
+.script-link {
+  margin: 22px 0 0;
+}
+
+.script-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(210, 26, 36, 0.45);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(238, 232, 217, 0.76);
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.script-link a span {
+  color: var(--blood-bright);
+}
+
+.script-link a:hover,
+.script-link a:focus-visible {
+  border-color: rgba(238, 44, 49, 0.8);
+  color: rgba(238, 232, 217, 0.98);
+  outline: none;
+}
+
+.script-scene {
+  margin-top: clamp(36px, 5.6vh, 64px);
+  padding-top: clamp(24px, 4vh, 38px);
+  border-top: 1px solid rgba(222, 217, 204, 0.13);
+}
+
+.script-scene h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: rgba(238, 232, 217, 0.94);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.script-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 26px;
+  margin: 20px 0 0;
+  padding: 16px 0 18px;
+  border-top: 1px solid rgba(222, 217, 204, 0.12);
+  border-bottom: 1px solid rgba(222, 217, 204, 0.08);
+}
+
+.script-meta div {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.script-meta dt {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: var(--blood-bright);
+}
+
+.script-meta dd {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(222, 217, 204, 0.76);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.script-meta--inner {
+  margin-top: 36px;
+  border-top-color: rgba(210, 26, 36, 0.3);
+  border-top-style: dashed;
+}
+
+.script-scene > p {
+  max-width: 920px;
+  margin: 14px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(14px, 1.02vw, 16px);
+  line-height: 2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.script-action {
+  color: rgba(222, 217, 204, 0.68);
+}
+
+.script-dialogue {
+  padding-left: 20px;
+  border-left: 1px solid rgba(210, 26, 36, 0.3);
+  color: rgba(238, 232, 217, 0.86);
+}
+
+.script-dialogue b {
+  display: inline-block;
+  min-width: 52px;
+  margin-right: 8px;
+  font-family: var(--serif);
+  font-size: 0.98em;
+  font-weight: 400;
+  color: rgba(238, 232, 217, 0.98);
+}
+
+.script-scene > p.script-beat {
+  margin-top: 18px;
+  padding-left: 18px;
+  border-left: 1px solid rgba(210, 26, 36, 0.42);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--blood-bright);
+}
+
+.script-record {
+  max-width: 520px;
+  margin-top: 22px;
+  padding: 16px 20px;
+  border: 1px solid rgba(210, 26, 36, 0.22);
+  background:
+    linear-gradient(145deg, rgba(34, 4, 7, 0.46), rgba(4, 6, 5, 0.28)),
+    rgba(4, 6, 5, 0.3);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.9;
+  color: rgba(222, 217, 204, 0.72);
+}
+
+.script-record b {
+  display: block;
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--blood-bright);
+}
+
+.script-record b:not(:first-child) {
+  margin-top: 14px;
+}
+
+.script-record p {
+  margin: 0;
+}
+
+.script-quote {
+  margin: 20px 0 0;
+  padding: 12px 0 12px 20px;
+  border-left: 1px solid rgba(210, 26, 36, 0.5);
+  font-family: var(--serif) !important;
+  font-size: clamp(16px, 1.35vw, 20px) !important;
+  line-height: 1.8 !important;
+  color: rgba(238, 232, 217, 0.88) !important;
+}
+
+@media (max-width: 760px) {
+  .script-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .script-dialogue {
+    padding-left: 14px;
+  }
+
+  .script-dialogue b {
+    min-width: 44px;
+  }
+
+  .script-record {
+    padding: 14px 15px;
   }
 }
